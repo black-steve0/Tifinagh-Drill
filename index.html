@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tifinagh Drill — learn the Neo-Tifinagh alphabet</title>
+<meta name="description" content="A quick-fire flashcard drill for learning the 19 letters of the Neo-Tifinagh alphabet." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23271F1A'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23E0A458' font-family='sans-serif'%3E%E2%B5%A3%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tifinagh&family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="frieze" aria-hidden="true">
+  <div class="frieze-track">
+    <span class="frieze-text">ⴰ ⴱ ⴳ ⴷ ⴻ ⴼ ⴳʷ ⵀ ⵉ ⵊ ⴽ ⵍ ⵎ ⵏ ⵓ ⵔ ⵙ ⵜ ⵣ &nbsp;&nbsp;&nbsp; ⴰ ⴱ ⴳ ⴷ ⴻ ⴼ ⴳʷ ⵀ ⵉ ⵊ ⴽ ⵍ ⵎ ⵏ ⵓ ⵔ ⵙ ⵜ ⵣ &nbsp;&nbsp;&nbsp;</span>
+    <span class="frieze-text">ⴰ ⴱ ⴳ ⴷ ⴻ ⴼ ⴳʷ ⵀ ⵉ ⵊ ⴽ ⵍ ⵎ ⵏ ⵓ ⵔ ⵙ ⵜ ⵣ &nbsp;&nbsp;&nbsp; ⴰ ⴱ ⴳ ⴷ ⴻ ⴼ ⴳʷ ⵀ ⵉ ⵊ ⴽ ⵍ ⵎ ⵏ ⵓ ⵔ ⵙ ⵜ ⵣ &nbsp;&nbsp;&nbsp;</span>
+  </div>
+</div>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-glyph" aria-hidden="true">ⵣ</span>
+      <div class="brand-text">
+        <h1>Tifinagh Drill</h1>
+        <p>Quick-fire practice for the 19 letters of the Neo-Tifinagh alphabet</p>
+      </div>
+    </div>
+    <div class="mode-switch" role="tablist" aria-label="Drill direction">
+      <button class="mode-btn active" data-mode="read" role="tab" aria-selected="true">Glyph → Sound</button>
+      <button class="mode-btn" data-mode="write" role="tab" aria-selected="false">Sound → Glyph</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats-bar" aria-label="Session stats">
+      <div class="stat">
+        <span class="stat-value" id="stat-streak">0</span>
+        <span class="stat-label">streak</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-correct">0</span>
+        <span class="stat-label">correct</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-seen">0</span>
+        <span class="stat-label">seen</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-accuracy">—</span>
+        <span class="stat-label">accuracy</span>
+      </div>
+    </section>
+
+    <section class="tablet" id="tablet">
+      <div class="tablet-inner">
+        <div class="glyph-display" id="glyph-display"></div>
+        <div class="prompt-label" id="prompt-label">Type the sound</div>
+      </div>
+    </section>
+
+    <section class="answer-zone" id="answer-zone">
+      <form id="answer-form" autocomplete="off">
+        <input
+          type="text"
+          id="answer-input"
+          name="answer"
+          inputmode="latin"
+          autocapitalize="off"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="type the sound…"
+          aria-label="Type the Latin sound for this glyph"
+        />
+      </form>
+      <div class="choice-grid" id="choice-grid" hidden></div>
+    </section>
+
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+
+    <div class="continue-row">
+      <button class="btn-continue" id="btn-continue" type="button">
+        <span id="continue-label">Check</span>
+        <span class="kbd-hint">Enter</span>
+      </button>
+    </div>
+  </main>
+
+  <footer class="progress-section">
+    <div class="progress-header">
+      <h2>The alphabet</h2>
+      <p id="focus-indicator">Click any glyph to focus your drill on it</p>
+    </div>
+    <div class="progress-grid" id="progress-grid" role="group" aria-label="Letter mastery and focus selection"></div>
+    <div class="legend">
+      <span class="legend-item"><i class="dot dot-new"></i> new</span>
+      <span class="legend-item"><i class="dot dot-learning"></i> learning</span>
+      <span class="legend-item"><i class="dot dot-mastered"></i> mastered</span>
+      <span class="legend-item"><i class="dot dot-focus"></i> focused</span>
+    </div>
+    <button class="reset-link" id="reset-progress" type="button">Reset progress</button>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
