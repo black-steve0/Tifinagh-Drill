@@ -38,6 +38,15 @@
     { id: "y",  tif: "ⵢ",  mod: "",  latin: "y",   arabic: "ي"  },
     { id: "z",  tif: "ⵣ",  mod: "",  latin: "z",   arabic: "ز"  },
     { id: "zz", tif: "ⵥ",  mod: "",  latin: "ẓ",   arabic: "ظ"  },
+
+    { id: "dj",  tif: "ⴵ",  mod: "",  latin: "dj",   arabic: "دج"  },
+    { id: "sg",  tif: "ⴴ",  mod: "",  latin: "g",   arabic: "ج"  },/*
+    { id: "x",  tif: "ⴶ",  mod: "",  latin: "x",   arabic: "خ̈" },*/
+    { id: "p", tif: "ⵒ",  mod: "",  latin: "p",  arabic: "پ" },
+    { id: "bb", tif: "ⴲ",  mod: "",  latin: "bʰ",   arabic: "به" },
+    { id: "ch", tif: "ⵞ",  mod: "",  latin: "č",   arabic: "چ" },
+    { id: "v", tif: "ⵠ",  mod: "",  latin: "v",   arabic: "ڤ" },
+    { id: "th", tif: "ⵝ",  mod: "",  latin: "th",   arabic: "ث"  },
   ];
 
   const STORAGE_KEY = "tifinaghDrillProgress";
