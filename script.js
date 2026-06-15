@@ -5,25 +5,39 @@
      Data — the 19 letters, in the order given
   ---------------------------------------------------------- */
   const LETTERS = [
-    { id: "a",  tif: "ⴰ", mod: "", latin: "a" },
-    { id: "b",  tif: "ⴱ", mod: "", latin: "b" },
-    { id: "g",  tif: "ⴳ", mod: "", latin: "g" },
-    { id: "d",  tif: "ⴷ", mod: "", latin: "d" },
-    { id: "e",  tif: "ⴻ", mod: "", latin: "e" },
-    { id: "f",  tif: "ⴼ", mod: "", latin: "f" },
-    { id: "gw", tif: "ⴳ", mod: "ʷ", latin: "gw" },
-    { id: "h",  tif: "ⵀ", mod: "", latin: "h" },
-    { id: "i",  tif: "ⵉ", mod: "", latin: "i" },
-    { id: "j",  tif: "ⵊ", mod: "", latin: "j" },
-    { id: "k",  tif: "ⴽ", mod: "", latin: "k" },
-    { id: "l",  tif: "ⵍ", mod: "", latin: "l" },
-    { id: "m",  tif: "ⵎ", mod: "", latin: "m" },
-    { id: "n",  tif: "ⵏ", mod: "", latin: "n" },
-    { id: "u",  tif: "ⵓ", mod: "", latin: "u" },
-    { id: "r",  tif: "ⵔ", mod: "", latin: "r" },
-    { id: "s",  tif: "ⵙ", mod: "", latin: "s" },
-    { id: "t",  tif: "ⵜ", mod: "", latin: "t" },
-    { id: "z",  tif: "ⵣ", mod: "", latin: "z" },
+    { id: "a",  tif: "ⴰ",  mod: "",  latin: "a",   arabic: "ا"  },
+    { id: "b",  tif: "ⴱ",  mod: "",  latin: "b",   arabic: "ب"  },
+    { id: "g",  tif: "ⴳ",  mod: "",  latin: "g",   arabic: "گ"  },
+    { id: "gw", tif: "ⴳⵯ", mod: "",  latin: "gw",  arabic: "كو" },
+    { id: "d",  tif: "ⴷ",  mod: "",  latin: "d",   arabic: "د"  },
+    { id: "dd", tif: "ⴹ",  mod: "",  latin: "ḍ",   arabic: "ض"  },
+    { id: "e",  tif: "ⴻ",  mod: "",  latin: "e",   arabic: "ـə" },
+    { id: "f",  tif: "ⴼ",  mod: "",  latin: "f",   arabic: "ف"  },
+    { id: "k",  tif: "ⴽ",  mod: "",  latin: "k",   arabic: "ك"  },
+    { id: "kw", tif: "ⴽⵯ", mod: "",  latin: "kw",  arabic: "كو" },
+    { id: "h",  tif: "ⵀ",  mod: "",  latin: "h",   arabic: "ه"  },
+    { id: "hh", tif: "ⵃ",  mod: "",  latin: "ḥ",   arabic: "ح"  },
+    { id: "aa", tif: "ⵄ",  mod: "",  latin: "ʕ",   arabic: "ع"  },
+    { id: "kh", tif: "ⵅ",  mod: "",  latin: "kh",  arabic: "خ"  },
+    { id: "q",  tif: "ⵇ",  mod: "",  latin: "q",   arabic: "ق"  },
+    { id: "i",  tif: "ⵉ",  mod: "",  latin: "i",   arabic: "ي"  },
+    { id: "j",  tif: "ⵊ",  mod: "",  latin: "j",   arabic: "ژ"  },
+    { id: "l",  tif: "ⵍ",  mod: "",  latin: "l",   arabic: "ل"  },
+    { id: "m",  tif: "ⵎ",  mod: "",  latin: "m",   arabic: "م"  },
+    { id: "n",  tif: "ⵏ",  mod: "",  latin: "n",   arabic: "ن"  },
+    { id: "u",  tif: "ⵓ",  mod: "",  latin: "u",   arabic: "و"  },
+    { id: "r",  tif: "ⵔ",  mod: "",  latin: "r",   arabic: "ر"  },
+    { id: "rr", tif: "ⵕ",  mod: "",  latin: "ṛ",   arabic: "ر̈"  },
+    { id: "gh", tif: "ⵖ",  mod: "",  latin: "gh",  arabic: "غ"  },
+    { id: "s",  tif: "ⵙ",  mod: "",  latin: "s",   arabic: "س"  },
+    { id: "ss", tif: "ⵚ",  mod: "",  latin: "ṣ",   arabic: "ص"  },
+    { id: "sh", tif: "ⵛ",  mod: "",  latin: "š",   arabic: "ش"  },
+    { id: "t",  tif: "ⵜ",  mod: "",  latin: "t",   arabic: "ت"  },
+    { id: "tt", tif: "ⵟ",  mod: "",  latin: "ṭ",   arabic: "ط"  },
+    { id: "w",  tif: "ⵡ",  mod: "",  latin: "w",   arabic: "و"  },
+    { id: "y",  tif: "ⵢ",  mod: "",  latin: "y",   arabic: "ي"  },
+    { id: "z",  tif: "ⵣ",  mod: "",  latin: "z",   arabic: "ز"  },
+    { id: "zz", tif: "ⵥ",  mod: "",  latin: "ẓ",   arabic: "ظ"  },
   ];
 
   const STORAGE_KEY = "tifinaghDrillProgress";
@@ -89,9 +103,12 @@
      Helpers
   ---------------------------------------------------------- */
   function glyphHTML(letter) {
-    return letter.mod
-      ? `${letter.tif}<span class="mod">${letter.mod}</span>`
-      : letter.tif;
+    return letter.tif;
+  }
+
+  function latinHTML(letter, showArabic = true) {
+    if (!showArabic || !letter.arabic) return letter.latin;
+    return `${letter.latin}<span class="arabic-hint">(${letter.arabic})</span>`;
   }
 
   function shuffle(arr) {
@@ -158,7 +175,7 @@
       answerInput.focus();
     } else {
       glyphDisplay.classList.add("latin-mode");
-      glyphDisplay.textContent = current.latin;
+      glyphDisplay.innerHTML = latinHTML(current, true);
       promptLabel.textContent = "Tap the matching glyph";
 
       answerForm.hidden = true;
@@ -203,7 +220,7 @@
       feedback.className = "feedback correct";
     } else {
       answerInput.classList.add("is-incorrect");
-      feedback.innerHTML = `Not quite — it's <strong>${current.latin}</strong>`;
+      feedback.innerHTML = `Not quite — it's <strong class="answer-reveal">${latinHTML(current, true)}</strong>`;
       feedback.className = "feedback incorrect";
     }
 
@@ -226,7 +243,7 @@
       feedback.textContent = "Correct!";
       feedback.className = "feedback correct";
     } else {
-      feedback.innerHTML = `Not quite — that's <strong>${glyphHTML(opt)}</strong>`;
+      feedback.innerHTML = `Not quite — that's <strong class="answer-reveal">${glyphHTML(opt)}</strong>`;
       feedback.className = "feedback incorrect";
     }
 

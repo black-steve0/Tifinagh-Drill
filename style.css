@@ -277,15 +277,6 @@ main {
   transform: translateY(6px);
 }
 
-.glyph-display .mod {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 0.32em;
-  vertical-align: super;
-  color: var(--gold);
-  margin-left: 0.06em;
-}
-
 .glyph-display.latin-mode {
   font-family: var(--font-display);
   font-size: clamp(2.75rem, 13vw, 4.75rem);
@@ -389,15 +380,6 @@ main {
   transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
 }
 
-.choice-btn .mod {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 0.34em;
-  vertical-align: super;
-  color: var(--gold);
-  margin-left: 0.05em;
-}
-
 .choice-btn:hover:not(.disabled) {
   border-color: var(--gold);
 }
@@ -445,9 +427,35 @@ main {
 }
 
 .feedback strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1em;
+}
+
+.feedback .answer-reveal {
   font-family: var(--font-tif);
   font-weight: 400;
   font-size: 1.1em;
+}
+
+/* Arabic hint — faint UI label only, not interactive */
+.arabic-hint {
+  font-family: "Noto Naskh Arabic", "Segoe UI", "Arial", sans-serif;
+  font-size: 0.6em;
+  color: var(--ink-faint);
+  opacity: 0.65;
+  margin-left: 0.3em;
+  vertical-align: middle;
+  direction: rtl;
+  unicode-bidi: embed;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* In the tablet display (write mode), arabic hint is slightly larger */
+.glyph-display.latin-mode .arabic-hint {
+  font-size: 0.35em;
+  opacity: 0.5;
 }
 
 .continue-row {
@@ -541,14 +549,6 @@ main {
   cursor: pointer;
   position: relative;
   transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
-}
-
-.progress-chip .mod {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 0.34em;
-  vertical-align: super;
-  margin-left: 0.04em;
 }
 
 .progress-chip:hover {
